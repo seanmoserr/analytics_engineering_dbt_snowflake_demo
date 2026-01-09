@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: jaffle_shop_raw
+    database: jaffle_shop
+    schema: raw
+    tables:
+      - name: supplies
+        description: One row is one possible supply item. Includes cost and supplies detail
+
+      - name: stores
+        description: One row is one store. Includes date store opened, tax rates, etc
+
+      - name:  products
+        description: One row is one product sold by jaffle shop. Includes product detail, price and product types
+     
+      - name: orders
+        description: One row is one order placed. Includes location, totals, and ordering customer
+
+      - name: items
+        description: One row is one item in inventory. Includes order ID and and SKU of item
+
+      - name: customers
+        description: One row is one customer. Includes ID and name
+      
+      

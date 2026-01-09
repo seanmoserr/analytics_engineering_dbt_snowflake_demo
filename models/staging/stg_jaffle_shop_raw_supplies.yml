@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_jaffle_shop_raw__supplies
+    description: 
+      Staging model for supplies. Renames and cleans the raw supplies table from jaffle_shop_raw source
+    columns:
+      - name: pk_supply_id
+        description: Primary key of the supply item
+        tests:
+          - not_null
+          - unique
+
+      - name: supply_name
+        description: Name of the supply item
+        tests:
+          - not_null
+
+      - name: supply_sku
+        description: SKU identifier for the supply item
+
+      - name: supply_cost
+        description: Cost of the supply item
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true: 
+              arguments:
+                expression: "supply_cost >= 0.01"
+
+      - name: is_perishable
+        description: "Boolean flag for whether the supply is perishable"
