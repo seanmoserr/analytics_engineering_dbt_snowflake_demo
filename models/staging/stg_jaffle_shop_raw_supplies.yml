@@ -6,7 +6,7 @@ models:
       Staging model for supplies. Renames and cleans the raw supplies table from jaffle_shop_raw source
     columns:
       - name: pk_supply_id
-        description: Primary key of the supply item
+        description: Primary key, id of the supply item
         tests:
           - not_null
           - unique
@@ -29,3 +29,7 @@ models:
 
       - name: is_perishable
         description: "Boolean flag for whether the supply is perishable"
+        tests: 
+          - not_null
+          - accepted_values:
+              values: [true, false]

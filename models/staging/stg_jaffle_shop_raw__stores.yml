@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_jaffle_shop_raw__stores
+    description: 
+      One row is one store. Includes timestamp opened, store ID, tax rate
+    columns:
+      - name: pk_store_id
+        description: Primary key, store ID
+        tests:
+          - not_null
+          - unique
+
+      - name: store_name
+        description: Name of the store
+        tests:
+          - not_null
+
+      - name: tax_rate
+        description: Rate at which items are taxed at the store
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true: 
+                arguments:
+                  expression: "supply_cost >= 0.01"
+
+      - name: timestamp_opened
+        description: Timestamp the store opened
+        tests:
+          - not_null
+          
