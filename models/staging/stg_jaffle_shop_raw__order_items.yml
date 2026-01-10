@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_jaffle_shop_raw__order_items
+    description: 
+      One row is one ordered item. Ties the ordered item to the order and the product's SKU
+    columns:
+      - name: pk_order_item_id
+        description: Primary key, id of the ordered item
+        tests:
+          - not_null
+          - unique
+
+      - name: fk_order_id
+        description: Fk to orders table, id of the order the item was placed on
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_jaffle_shop_raw__orders')
+                field: pk_order_id
+
+      - name: fk_sku
+        description: Fk to the products table, sku of the product ordered
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_jaffle_shop_raw__products')
+                field: pk_sku

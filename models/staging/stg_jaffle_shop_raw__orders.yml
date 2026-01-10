@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_jaffle_shop_raw__orders
+    description: 
+      One row is one order. Includes financials, store, and customer
+    columns:
+      - name: pk_order_id
+        description: Primary key, id of the order
+        tests:
+          - not_null
+          - unique
+
+      - name: fk_customer_id
+        description: Fk to customers table, id of the customer who placed the order
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_jaffle_shop_raw__customers')
+                field: pk_customer_id
+
+      - name: fk_store_id
+        description: Fk to the stores table, id of the store where the order was placed
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_jaffle_shop_raw__stores')
+                field: pk_store_id
+
+      - name: subtotal
+        description: Description of the product
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true: 
+                arguments:
+                  expression: "subtotal >= 100"   
+
+      - name: tax_paid
+        description: Price the product is sold for
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true: 
+                arguments:
+                  expression: "tax_paid >= 1"  
+                  
+      - name: order_total
+        description: Total price of the order, subtotal + tax_paid
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true: 
+                arguments:
+                  expression: "order_total >= 101" 

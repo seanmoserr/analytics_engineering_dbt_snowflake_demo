@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_jaffle_shop_raw__customers
+    description: 
+      One row is one customer. Holds the customer's name
+    columns:
+      - name: pk_customer_id
+        description: Primary key, id of the customer
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_name
+        description: Name of the customer
+        tests:
+          - not_null
